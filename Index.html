@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ahsan Sahanwar — Premium Pet Store</title>
+
+  <!-- Google Fonts: Cormorant Garamond (display) + DM Sans (body) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* =============================================
+       CSS VARIABLES & RESET
+    ============================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:    #F5F0E8;
+      --warm:     #EDE5D4;
+      --amber:    #C8913A;
+      --amber-dk: #9E6E22;
+      --bark:     #3B2A1A;
+      --bark-lt:  #5C4433;
+      --sage:     #7A9E7E;
+      --sage-dk:  #567A5A;
+      --charcoal: #2B2320;
+      --white:    #FDFAF5;
+      --shadow:   rgba(59,42,26,0.12);
+
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body:    'DM Sans', sans-serif;
+
+      --nav-h: 70px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--white);
+      color: var(--bark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a  { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* =============================================
+       UTILITY CLASSES
+    ============================================= */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--amber);
+      display: block;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 600;
+      color: var(--bark);
+      line-height: 1.15;
+    }
+    .section-title em { font-style: italic; color: var(--amber); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 28px;
+      font-family: var(--font-body); font-size: 14px; font-weight: 500;
+      letter-spacing: 0.04em;
+      border-radius: 50px;
+      cursor: pointer; border: none;
+      transition: all 0.28s ease;
+    }
+    .btn-primary {
+      background: var(--amber); color: var(--white);
+    }
+    .btn-primary:hover { background: var(--amber-dk); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,145,58,0.32); }
+    .btn-outline {
+      background: transparent; color: var(--bark);
+      border: 1.5px solid var(--bark);
+    }
+    .btn-outline:hover { background: var(--bark); color: var(--white); }
+    .btn-white {
+      background: var(--white); color: var(--bark);
+    }
+    .btn-white:hover { background: var(--cream); transform: translateY(-2px); }
+
+    /* =============================================
+       STICKY NAVBAR
+    ============================================= */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      height: var(--nav-h);
+      background: rgba(253,250,245,0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      display: flex; align-items: center;
+    }
+    #navbar.scrolled {
+      border-color: rgba(59,42,26,0.10);
+      box-shadow: 0 2px 20px var(--shadow);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem; font-weight: 600;
+      color: var(--bark); letter-spacing: 0.01em;
+    }
+    .nav-logo span { color: var(--amber); font-style: italic; }
+    .nav-links {
+      display: flex; align-items: center; gap: 36px;
+    }
+    .nav-links a {
+      font-size: 14px; font-weight: 500;
+      color: var(--bark-lt);
+      position: relative; padding-bottom: 3px;
+      transition: color 0.2s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 1.5px; background: var(--amber);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--bark); }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+    .nav-cta { margin-left: 8px; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 4px; background: none; border: none;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--bark);
+      transition: all 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile menu */
+    .mobile-menu {
+      display: none; position: fixed; top: var(--nav-h); left: 0; right: 0;
+      background: var(--white); border-bottom: 1px solid var(--warm);
+      padding: 20px 24px 28px; z-index: 999;
+      flex-direction: column; gap: 18px;
+      box-shadow: 0 10px 30px var(--shadow);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: 16px; font-weight: 500; color: var(--bark);
+      padding: 8px 0; border-bottom: 1px solid var(--warm);
+    }
+
+    /* =============================================
+       PAGE SECTIONS  (spa routing)
+    ============================================= */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* =============================================
+       HERO SECTION
+    ============================================= */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--cream) 0%, var(--warm) 100%);
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding-top: var(--nav-h);
+    }
+    .hero-bg-pattern {
+      position: absolute; inset: 0; opacity: 0.04;
+      background-image: radial-gradient(circle, var(--bark) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+    }
+    .hero-blob {
+      position: absolute; width: 560px; height: 560px;
+      background: radial-gradient(circle, rgba(200,145,58,0.18) 0%, transparent 70%);
+      border-radius: 50%; right: -100px; top: 50%; transform: translateY(-50%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 60px;
+      min-height: calc(100vh - var(--nav-h));
+      padding: 60px 0;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(200,145,58,0.12);
+      border: 1px solid rgba(200,145,58,0.25);
+      padding: 6px 16px; border-radius: 50px;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--amber-dk);
+      margin-bottom: 24px;
+    }
+    .hero-badge::before { content: '✦'; font-size: 10px; }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 5.5vw, 5rem);
+      font-weight: 600; line-height: 1.08;
+      color: var(--bark); margin-bottom: 22px;
+    }
+    .hero-title em { font-style: italic; color: var(--amber); display: block; }
+    .hero-subtitle {
+      font-size: 16px; color: var(--bark-lt);
+      max-width: 440px; line-height: 1.7;
+      margin-bottom: 36px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-stats {
+      display: flex; gap: 32px; margin-top: 48px; padding-top: 40px;
+      border-top: 1px solid rgba(59,42,26,0.12);
+    }
+    .hero-stat-num {
+      font-family: var(--font-display);
+      font-size: 2rem; font-weight: 700; color: var(--bark); line-height: 1;
+    }
+    .hero-stat-label {
+      font-size: 12px; color: var(--bark-lt); margin-top: 4px;
+      font-weight: 500; letter-spacing: 0.05em;
+    }
+
+    /* Hero image side */
+    .hero-visual {
+      position: relative; display: flex; justify-content: center; align-items: center;
+    }
+    .hero-img-wrap {
+      width: 100%; max-width: 500px;
+      border-radius: 24px 80px 24px 80px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(59,42,26,0.22);
+      aspect-ratio: 4/5;
+      background: var(--warm);
+      position: relative;
+    }
+    .hero-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      transition: transform 0.8s ease;
+    }
+    .hero-img-wrap:hover img { transform: scale(1.04); }
+    .hero-tag {
+      position: absolute; bottom: -18px; left: -20px;
+      background: var(--white); border-radius: 16px;
+      padding: 14px 20px;
+      box-shadow: 0 8px 30px var(--shadow);
+      display: flex; align-items: center; gap: 12px;
+      z-index: 2;
+    }
+    .hero-tag-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(200,145,58,0.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+    }
+    .hero-tag-text { font-size: 13px; font-weight: 600; color: var(--bark); }
+    .hero-tag-sub  { font-size: 11px; color: var(--bark-lt); margin-top: 1px; }
+
+    /* Floating accent */
+    .hero-float {
+      position: absolute; top: 10%; right: -10px;
+      background: var(--sage); color: white;
+      padding: 8px 16px; border-radius: 50px;
+      font-size: 12px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      animation: floatY 3s ease-in-out infinite;
+    }
+    @keyframes floatY {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-8px); }
+    }
+
+    /* =============================================
+       FEATURED / SERVICES STRIP
+    ============================================= */
+    #features-strip {
+      background: var(--bark);
+      padding: 28px 0;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+    .feature-item {
+      display: flex; align-items: center; gap: 14px;
+      padding: 0 28px;
+      border-right: 1px solid rgba(255,255,255,0.10);
+    }
+    .feature-item:last-child { border-right: none; }
+    .feature-icon { font-size: 26px; flex-shrink: 0; }
+    .feature-text { font-size: 13px; font-weight: 500; color: rgba(253,250,245,0.9); }
+    .feature-sub  { font-size: 11px; color: rgba(253,250,245,0.5); margin-top: 2px; }
+
+    /* =============================================
+       PRODUCTS PAGE
+    ============================================= */
+    #page-products { padding-top: var(--nav-h); }
+
+    .products-hero {
+      background: linear-gradient(to right, var(--cream), var(--warm));
+      padding: 70px 0 50px;
+      text-align: center;
+    }
+    .products-hero .section-title { margin-top: 8px; }
+    .products-hero p {
+      color: var(--bark-lt); font-size: 16px; max-width: 540px;
+      margin: 16px auto 0;
+    }
+
+    /* Category tabs */
+    .cat-tabs {
+      display: flex; gap: 10px; flex-wrap: wrap;
+      justify-content: center; margin: 40px 0 48px;
+    }
+    .cat-tab {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 22px; border-radius: 50px;
+      font-size: 14px; font-weight: 500;
+      cursor: pointer; border: 1.5px solid var(--warm);
+      background: var(--white); color: var(--bark-lt);
+      transition: all 0.25s;
+    }
+    .cat-tab .tab-emoji { font-size: 16px; }
+    .cat-tab:hover, .cat-tab.active {
+      background: var(--bark); color: var(--white);
+      border-color: var(--bark);
+    }
+
+    /* Product grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 28px;
+      padding-bottom: 80px;
+    }
+    .product-card {
+      background: var(--white);
+      border: 1px solid var(--warm);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.32s ease;
+      cursor: pointer;
+      animation: fadeInUp 0.4s ease both;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px var(--shadow);
+      border-color: transparent;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .product-img {
+      position: relative; overflow: hidden;
+      background: var(--warm); aspect-ratio: 1 / 1;
+    }
+    .product-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .product-card:hover .product-img img { transform: scale(1.08); }
+    .product-badge {
+      position: absolute; top: 14px; left: 14px;
+      background: var(--sage); color: white;
+      font-size: 11px; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 4px 12px; border-radius: 50px;
+    }
+    .product-badge.hot { background: #D4583A; }
+    .product-body { padding: 20px; }
+    .product-cat  {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--amber); margin-bottom: 6px;
+    }
+    .product-name {
+      font-family: var(--font-display); font-size: 1.2rem; font-weight: 600;
+      color: var(--bark); margin-bottom: 8px; line-height: 1.25;
+    }
+    .product-desc {
+      font-size: 13px; color: var(--bark-lt); line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .product-footer {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .product-price {
+      font-family: var(--font-display); font-size: 1.4rem; font-weight: 700;
+      color: var(--bark);
+    }
+    .product-price span { font-size: 0.85rem; color: var(--bark-lt); font-weight: 400; }
+    .add-btn {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--bark); color: var(--white);
+      border: none; font-size: 20px; line-height: 1;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: all 0.25s;
+    }
+    .add-btn:hover { background: var(--amber); transform: scale(1.1); }
+    .added { background: var(--sage) !important; }
+
+    /* Cart badge */
+    .cart-float {
+      position: fixed; bottom: 30px; right: 30px; z-index: 900;
+      background: var(--bark); color: var(--white);
+      padding: 14px 22px; border-radius: 50px;
+      display: flex; align-items: center; gap: 10px;
+      font-size: 14px; font-weight: 600;
+      box-shadow: 0 8px 30px rgba(59,42,26,0.3);
+      cursor: pointer;
+      transition: all 0.3s;
+      opacity: 0; transform: translateY(20px);
+    }
+    .cart-float.visible { opacity: 1; transform: translateY(0); }
+    .cart-float:hover { background: var(--amber); transform: translateY(-4px); }
+    .cart-count {
+      background: var(--amber); color: white;
+      width: 22px; height: 22px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700;
+    }
+
+    /* =============================================
+       ABOUT PAGE
+    ============================================= */
+    #page-about { padding-top: var(--nav-h); }
+
+    .about-hero {
+      background: var(--cream);
+      padding: 70px 0;
+    }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+    }
+    .about-img-collage {
+      position: relative; height: 520px;
+    }
+    .about-img-main {
+      position: absolute; width: 75%; height: 78%;
+      border-radius: 24px; overflow: hidden;
+      box-shadow: 0 20px 60px var(--shadow);
+      top: 0; left: 0;
+      background: var(--warm);
+    }
+    .about-img-main img { width: 100%; height: 100%; object-fit: cover; }
+    .about-img-accent {
+      position: absolute; width: 52%; height: 50%;
+      border-radius: 20px; overflow: hidden;
+      box-shadow: 0 12px 40px var(--shadow);
+      bottom: 0; right: 0;
+      background: var(--amber);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+    }
+    .about-content .section-title { margin-bottom: 20px; }
+    .about-content p {
+      font-size: 15px; color: var(--bark-lt);
+      line-height: 1.8; margin-bottom: 16px;
+    }
+    .about-values {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 16px; margin-top: 32px;
+    }
+    .value-card {
+      background: var(--white); border: 1px solid var(--warm);
+      border-radius: 16px; padding: 20px;
+      transition: box-shadow 0.3s;
+    }
+    .value-card:hover { box-shadow: 0 6px 24px var(--shadow); }
+    .value-icon { font-size: 26px; margin-bottom: 8px; }
+    .value-title { font-size: 14px; font-weight: 600; color: var(--bark); margin-bottom: 4px; }
+    .value-desc  { font-size: 12px; color: var(--bark-lt); line-height: 1.5; }
+
+    /* Team */
+    .about-team { padding: 80px 0; }
+    .team-grid {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 30px; margin-top: 48px;
+    }
+    .team-card {
+      text-align: center; padding: 32px 24px;
+      border: 1px solid var(--warm); border-radius: 20px;
+      transition: all 0.3s;
+    }
+    .team-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px var(--shadow); }
+    .team-avatar {
+      width: 90px; height: 90px; border-radius: 50%;
+      background: var(--warm); margin: 0 auto 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.4rem; border: 3px solid var(--cream);
+    }
+    .team-name { font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; color: var(--bark); }
+    .team-role { font-size: 12px; color: var(--amber); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 4px; }
+
+    /* Contact info strip */
+    .contact-strip {
+      background: var(--bark); padding: 60px 0;
+    }
+    .contact-cards {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 30px;
+    }
+    .contact-card {
+      text-align: center; padding: 30px 20px;
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 16px;
+    }
+    .contact-card-icon { font-size: 32px; margin-bottom: 14px; }
+    .contact-card-label {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--amber); margin-bottom: 8px;
+    }
+    .contact-card-value { font-size: 15px; font-weight: 500; color: rgba(253,250,245,0.9); line-height: 1.6; }
+
+    /* =============================================
+       CONTACT PAGE
+    ============================================= */
+    #page-contact { padding-top: var(--nav-h); }
+
+    .contact-hero {
+      background: linear-gradient(135deg, var(--cream), var(--warm));
+      padding: 70px 0 60px; text-align: center;
+    }
+    .contact-layout {
+      display: grid; grid-template-columns: 1.1fr 0.9fr;
+      gap: 60px; padding: 70px 0;
+    }
+
+    /* Form */
+    .form-wrap {
+      background: var(--white); border: 1px solid var(--warm);
+      border-radius: 24px; padding: 48px;
+    }
+    .form-title {
+      font-family: var(--font-display); font-size: 1.8rem;
+      font-weight: 600; color: var(--bark); margin-bottom: 8px;
+    }
+    .form-sub { font-size: 14px; color: var(--bark-lt); margin-bottom: 32px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { margin-bottom: 20px; }
+    .field label {
+      display: block; font-size: 12px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--bark-lt); margin-bottom: 8px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 13px 18px;
+      border: 1.5px solid var(--warm);
+      border-radius: 12px; font-family: var(--font-body);
+      font-size: 14px; color: var(--bark);
+      background: var(--cream);
+      transition: border-color 0.25s, box-shadow 0.25s;
+      outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 3px rgba(200,145,58,0.12);
+      background: var(--white);
+    }
+    .field input.error, .field textarea.error { border-color: #D4583A; }
+    .error-msg { font-size: 12px; color: #D4583A; margin-top: 6px; display: none; }
+    .error-msg.show { display: block; }
+    .field textarea { resize: vertical; min-height: 130px; }
+    .form-submit { width: 100%; padding: 15px; font-size: 15px; font-weight: 600; letter-spacing: 0.04em; }
+
+    /* Success toast */
+    .toast {
+      position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: var(--sage); color: white;
+      padding: 16px 28px; border-radius: 50px;
+      font-size: 14px; font-weight: 600;
+      box-shadow: 0 8px 28px rgba(122,158,126,0.4);
+      z-index: 9999;
+      transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* Sidebar info */
+    .contact-sidebar { display: flex; flex-direction: column; gap: 24px; }
+    .info-block {
+      background: var(--cream); border-radius: 20px;
+      padding: 28px; display: flex; gap: 18px;
+    }
+    .info-icon {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: rgba(200,145,58,0.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; flex-shrink: 0;
+    }
+    .info-label { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); margin-bottom: 5px; }
+    .info-value { font-size: 14px; color: var(--bark); line-height: 1.7; font-weight: 500; }
+
+    .hours-table { width: 100%; margin-top: 6px; }
+    .hours-table tr td { font-size: 13px; color: var(--bark-lt); padding: 3px 0; }
+    .hours-table tr td:last-child { text-align: right; font-weight: 500; color: var(--bark); }
+    .hours-table tr td.open { color: var(--sage-dk) !important; }
+
+    .map-block {
+      border-radius: 20px; overflow: hidden;
+      height: 180px; background: var(--warm);
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid var(--warm);
+      flex-direction: column; gap: 10px;
+      font-size: 14px; color: var(--bark-lt);
+    }
+    .map-block .map-pin { font-size: 32px; }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    footer {
+      background: var(--charcoal);
+      padding: 70px 0 0;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr 1.3fr;
+      gap: 48px;
+      padding-bottom: 50px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-brand .nav-logo { color: var(--white); margin-bottom: 14px; display: block; font-size: 1.4rem; }
+    .footer-brand p { font-size: 13px; color: rgba(253,250,245,0.55); line-height: 1.7; max-width: 260px; }
+    .footer-social { display: flex; gap: 12px; margin-top: 24px; }
+    .social-btn {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: rgba(255,255,255,0.07);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      transition: all 0.25s; cursor: pointer;
+    }
+    .social-btn:hover { background: var(--amber); transform: translateY(-3px); }
+
+    .footer-col h4 {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--amber);
+      margin-bottom: 20px;
+    }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a {
+      font-size: 13px; color: rgba(253,250,245,0.55);
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--white); }
+
+    .newsletter-form { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+    .newsletter-form input {
+      padding: 11px 16px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px; font-family: var(--font-body);
+      font-size: 13px; background: rgba(255,255,255,0.06);
+      color: var(--white); outline: none;
+      transition: border-color 0.25s;
+    }
+    .newsletter-form input::placeholder { color: rgba(253,250,245,0.35); }
+    .newsletter-form input:focus { border-color: var(--amber); }
+    .newsletter-form .btn {
+      padding: 11px 20px; font-size: 13px;
+      background: var(--amber); color: var(--white);
+      border-radius: 10px; cursor: pointer;
+      border: none;
+    }
+    .newsletter-form .btn:hover { background: var(--amber-dk); }
+
+    .footer-bottom {
+      padding: 20px 0;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .footer-bottom p { font-size: 12px; color: rgba(253,250,245,0.35); }
+    .footer-bottom span { color: #D4583A; }
+
+    /* =============================================
+       PAGE TRANSITIONS
+    ============================================= */
+    .page-enter {
+      animation: pageIn 0.35s ease both;
+    }
+    @keyframes pageIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =============================================
+       HOME PAGE  — extra sections
+    ============================================= */
+    .services-section { padding: 90px 0; }
+    .services-header { text-align: center; max-width: 560px; margin: 0 auto 60px; }
+    .services-header p { color: var(--bark-lt); font-size: 15px; line-height: 1.7; margin-top: 14px; }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 28px;
+    }
+    .service-card {
+      background: var(--cream); border-radius: 22px;
+      padding: 36px 28px;
+      border: 1px solid transparent;
+      transition: all 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: ''; position: absolute;
+      bottom: 0; left: 0; right: 0; height: 3px;
+      background: var(--amber);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .service-card:hover { transform: translateY(-6px); background: var(--white); box-shadow: 0 16px 48px var(--shadow); border-color: var(--warm); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon-wrap {
+      width: 60px; height: 60px; border-radius: 18px;
+      background: rgba(200,145,58,0.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; margin-bottom: 22px;
+    }
+    .service-name {
+      font-family: var(--font-display); font-size: 1.3rem;
+      font-weight: 600; color: var(--bark); margin-bottom: 10px;
+    }
+    .service-desc { font-size: 14px; color: var(--bark-lt); line-height: 1.7; }
+    .service-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 600; color: var(--amber);
+      margin-top: 18px; transition: gap 0.2s;
+    }
+    .service-link:hover { gap: 10px; }
+
+    /* Testimonials */
+    .testimonials-section { background: var(--cream); padding: 90px 0; }
+    .testimonials-header { text-align: center; margin-bottom: 56px; }
+    .testimonials-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 24px;
+    }
+    .testimonial-card {
+      background: var(--white); border-radius: 20px;
+      padding: 30px; border: 1px solid var(--warm);
+      transition: box-shadow 0.3s;
+    }
+    .testimonial-card:hover { box-shadow: 0 12px 40px var(--shadow); }
+    .testi-stars { color: var(--amber); font-size: 14px; letter-spacing: 2px; margin-bottom: 14px; }
+    .testi-text {
+      font-family: var(--font-display); font-size: 1.05rem; font-style: italic;
+      color: var(--bark); line-height: 1.7; margin-bottom: 22px;
+    }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--warm); display: flex; align-items: center;
+      justify-content: center; font-size: 20px; flex-shrink: 0;
+    }
+    .testi-name { font-size: 14px; font-weight: 600; color: var(--bark); }
+    .testi-pet  { font-size: 12px; color: var(--bark-lt); margin-top: 2px; }
+
+    /* CTA Banner */
+    .cta-section {
+      background: var(--bark);
+      padding: 90px 0;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, rgba(200,145,58,0.15) 0%, transparent 65%);
+    }
+    .cta-section .section-title { color: var(--white); margin: 12px 0 20px; }
+    .cta-section p { color: rgba(253,250,245,0.65); font-size: 16px; max-width: 480px; margin: 0 auto 36px; }
+    .cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    /* =============================================
+       RESPONSIVE
+    ============================================= */
+    @media (max-width: 1024px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+      .hero-title { font-size: 3.2rem; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+
+      .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 40px; padding: 40px 0 60px; }
+      .hero-subtitle { margin: 0 auto 36px; }
+      .hero-actions { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      .hero-visual { order: -1; }
+      .hero-img-wrap { max-width: 360px; border-radius: 20px 60px 20px 60px; }
+
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .feature-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); padding: 18px 20px; }
+
+      .services-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+
+      .about-grid { grid-template-columns: 1fr; }
+      .about-img-collage { height: 300px; }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+
+      .contact-layout { grid-template-columns: 1fr; }
+      .contact-cards { grid-template-columns: 1fr; }
+
+      .footer-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .form-wrap { padding: 28px 20px; }
+      .about-values { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .products-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr; }
+      .hero-title { font-size: 2.6rem; }
+      .hero-stats { gap: 20px; }
+      .hero-float { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================================================
+       STICKY NAVIGATION BAR
+  ================================================ -->
+  <nav id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <!-- Logo -->
+        <a class="nav-logo" href="#" onclick="showPage('home')">
+          Ahsan <span>Sahanwar</span>
+        </a>
+
+        <!-- Desktop links -->
+        <ul class="nav-links">
+          <li><a href="#" class="active" onclick="showPage('home'); return false;">Home</a></li>
+          <li><a href="#" onclick="showPage('products'); return false;">Products</a></li>
+          <li><a href="#" onclick="showPage('about'); return false;">About Us</a></li>
+          <li><a href="#" onclick="showPage('contact'); return false;">Contact</a></li>
+        </ul>
+
+        <div style="display:flex;align-items:center;gap:14px;">
+          <a href="#" class="btn btn-primary nav-cta" onclick="showPage('products'); return false;">
+            Shop Now →
+          </a>
+          <!-- Hamburger -->
+          <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#" onclick="showPage('home'); closeMobileMenu(); return false;">🏠 Home</a>
+    <a href="#" onclick="showPage('products'); closeMobileMenu(); return false;">🛒 Products</a>
+    <a href="#" onclick="showPage('about'); closeMobileMenu(); return false;">ℹ️ About Us</a>
+    <a href="#" onclick="showPage('contact'); closeMobileMenu(); return false;">✉️ Contact</a>
+    <a href="#" class="btn btn-primary" style="text-align:center;justify-content:center;margin-top:6px;" onclick="showPage('products'); closeMobileMenu(); return false;">Shop Now →</a>
+  </div>
+
+  <!-- ================================================
+       HOME PAGE
+  ================================================ -->
+  <div id="page-home" class="page active">
+
+    <!-- HERO -->
+    <section id="hero">
+      <div class="hero-bg-pattern"></div>
+      <div class="hero-blob"></div>
+      <div class="container">
+        <div class="hero-inner">
+          <!-- Left content -->
+          <div class="hero-content">
+            <span class="hero-badge">Pakistan's Premium Pet Store</span>
+            <h1 class="hero-title">
+              Love Your Pet<br>
+              <em>The Right Way</em>
+            </h1>
+            <p class="hero-subtitle">
+              Everything your beloved companion needs — premium food, stylish accessories, expert grooming, and veterinary-grade care. Because they deserve the best.
+            </p>
+            <div class="hero-actions">
+              <a href="#" class="btn btn-primary" onclick="showPage('products'); return false;">
+                Explore Products ✦
+              </a>
+              <a href="#" class="btn btn-outline" onclick="showPage('about'); return false;">
+                Our Story
+              </a>
+            </div>
+            <div class="hero-stats">
+              <div>
+                <div class="hero-stat-num">2,400+</div>
+                <div class="hero-stat-label">Happy Pets</div>
+              </div>
+              <div>
+                <div class="hero-stat-num">380+</div>
+                <div class="hero-stat-label">Products</div>
+              </div>
+              <div>
+                <div class="hero-stat-num">12 Yrs</div>
+                <div class="hero-stat-label">Experience</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right visual -->
+          <div class="hero-visual">
+            <div class="hero-img-wrap">
+              <!-- Using a high-quality free pet image from Unsplash -->
+              <img
+                src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=800&q=80"
+                alt="Happy Golden Retriever"
+                loading="eager"
+              />
+            </div>
+            <!-- Floating card -->
+            <div class="hero-tag">
+              <div class="hero-tag-icon">🐾</div>
+              <div>
+                <div class="hero-tag-text">Trusted Since 2012</div>
+                <div class="hero-tag-sub">Family-owned & loved</div>
+              </div>
+            </div>
+            <div class="hero-float">🌿 100% Natural Products</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES STRIP -->
+    <div id="features-strip">
+      <div class="container">
+        <div class="features-grid">
+          <div class="feature-item">
+            <div class="feature-icon">🚚</div>
+            <div>
+              <div class="feature-text">Free Delivery</div>
+              <div class="feature-sub">On orders over Rs. 2,000</div>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">✅</div>
+            <div>
+              <div class="feature-text">Vet Approved</div>
+              <div class="feature-sub">All products certified</div>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🔄</div>
+            <div>
+              <div class="feature-text">Easy Returns</div>
+              <div class="feature-sub">7-day hassle-free policy</div>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🕐</div>
+            <div>
+              <div class="feature-text">Expert Support</div>
+              <div class="feature-sub">Mon–Sat, 9AM–8PM</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <section class="services-section">
+      <div class="container">
+        <div class="services-header">
+          <span class="section-label">What We Offer</span>
+          <h2 class="section-title">Complete <em>Care</em> for Every Pet</h2>
+          <p>From nourishing meals to spa-level grooming, we've got everything under one roof.</p>
+        </div>
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon-wrap">🍖</div>
+            <div class="service-name">Premium Nutrition</div>
+            <p class="service-desc">Vet-formulated, breed-specific diets that keep your pet healthy, energetic, and thriving at every life stage.</p>
+            <a class="service-link" href="#" onclick="showPage('products'); return false;">Browse Food →</a>
+          </div>
+          <div class="service-card">
+            <div class="service-icon-wrap">✂️</div>
+            <div class="service-name">Expert Grooming</div>
+            <p class="service-desc">Professional spa treatments including baths, haircuts, nail trimming, and de-shedding by certified groomers.</p>
+            <a class="service-link" href="#" onclick="showPage('contact'); return false;">Book Session →</a>
+          </div>
+          <div class="service-card">
+            <div class="service-icon-wrap">🏠</div>
+            <div class="service-name">Pet Boarding</div>
+            <p class="service-desc">Safe, comfortable overnight stays with 24/7 supervision, playtime, and personalised care routines.</p>
+            <a class="service-link" href="#" onclick="showPage('contact'); return false;">Learn More →</a>
+          </div>
+          <div class="service-card">
+            <div class="service-icon-wrap">💊</div>
+            <div class="service-name">Health & Wellness</div>
+            <p class="service-desc">Supplements, vitamins, dental chews, and preventative health products recommended by veterinarians.</p>
+            <a class="service-link" href="#" onclick="showPage('products'); return false;">Shop Health →</a>
+          </div>
+          <div class="service-card">
+            <div class="service-icon-wrap">🎾</div>
+            <div class="service-name">Toys & Enrichment</div>
+            <p class="service-desc">Interactive toys and enrichment tools that stimulate your pet mentally and keep boredom at bay.</p>
+            <a class="service-link" href="#" onclick="showPage('products'); return false;">Browse Toys →</a>
+          </div>
+          <div class="service-card">
+            <div class="service-icon-wrap">🎓</div>
+            <div class="service-name">Training Support</div>
+            <p class="service-desc">Training tools, treat-based rewards, and expert guides to help you build a well-behaved companion.</p>
+            <a class="service-link" href="#" onclick="showPage('contact'); return false;">Get Advice →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials-section">
+      <div class="container">
+        <div class="testimonials-header">
+          <span class="section-label">Customer Love</span>
+          <h2 class="section-title">What Pet Parents <em>Say</em></h2>
+        </div>
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"The quality of the food is outstanding. My German Shepherd has never been more energetic. Ahsan Sahanwar is our go-to store forever!"</p>
+            <div class="testi-author">
+              <div class="testi-avatar">👩</div>
+              <div>
+                <div class="testi-name">Sana Mirza</div>
+                <div class="testi-pet">Dog Owner, Lahore</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"Brought my cats for grooming and they came back looking and smelling absolutely amazing. The staff is incredibly caring and gentle."</p>
+            <div class="testi-author">
+              <div class="testi-avatar">👨</div>
+              <div>
+                <div class="testi-name">Hassan Raza</div>
+                <div class="testi-pet">Cat Owner, Karachi</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"Best pet store in the city, hands down. They have everything — from exotic bird food to aquarium supplies. Super fast delivery too!"</p>
+            <div class="testi-author">
+              <div class="testi-avatar">👩</div>
+              <div>
+                <div class="testi-name">Ayesha Khan</div>
+                <div class="testi-pet">Bird & Fish Owner, Islamabad</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="cta-section">
+      <div class="container" style="position:relative;z-index:1;">
+        <span class="section-label" style="color:var(--amber);">Limited Time</span>
+        <h2 class="section-title">Get 20% Off Your <em>First Order</em></h2>
+        <p>Use code <strong style="color:var(--amber);">PAWS20</strong> at checkout. Valid on all products above Rs. 1,500.</p>
+        <div class="cta-actions">
+          <a href="#" class="btn btn-primary" onclick="showPage('products'); return false;">Shop Now ✦</a>
+          <a href="#" class="btn btn-white" onclick="showPage('contact'); return false;">Contact Us</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER on home -->
+  </div><!-- /page-home -->
+
+
+  <!-- ================================================
+       PRODUCTS PAGE
+  ================================================ -->
+  <div id="page-products" class="page">
+    <div class="products-hero">
+      <div class="container">
+        <span class="section-label">Our Collection</span>
+        <h1 class="section-title">Premium <em>Products</em> for Every Pet</h1>
+        <p>Handpicked, vet-approved products across all categories. Your pet deserves nothing less.</p>
+      </div>
+    </div>
+
+    <div class="container">
+      <!-- Category tabs -->
+      <div class="cat-tabs">
+        <button class="cat-tab active" data-cat="all" onclick="filterProducts('all', this)">
+          <span class="tab-emoji">✨</span> All Products
+        </button>
+        <button class="cat-tab" data-cat="dogs" onclick="filterProducts('dogs', this)">
+          <span class="tab-emoji">🐕</span> Dogs
+        </button>
+        <button class="cat-tab" data-cat="cats" onclick="filterProducts('cats', this)">
+          <span class="tab-emoji">🐱</span> Cats
+        </button>
+        <button class="cat-tab" data-cat="birds" onclick="filterProducts('birds', this)">
+          <span class="tab-emoji">🦜</span> Birds
+        </button>
+        <button class="cat-tab" data-cat="fish" onclick="filterProducts('fish', this)">
+          <span class="tab-emoji">🐟</span> Fish
+        </button>
+      </div>
+
+      <!-- Products Grid (rendered by JS) -->
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </div><!-- /page-products -->
+
+  <!-- Cart float button -->
+  <div class="cart-float" id="cartFloat" onclick="alert('🛒 Cart feature coming soon! Call us to place an order.')">
+    🛒 <span>Cart</span>
+    <div class="cart-count" id="cartCount">0</div>
+  </div>
+
+
+  <!-- ================================================
+       ABOUT US PAGE
+  ================================================ -->
+  <div id="page-about" class="page">
+    <section class="about-hero">
+      <div class="container">
+        <div class="about-grid">
+          <!-- Image collage -->
+          <div class="about-img-collage">
+            <div class="about-img-main">
+              <img src="https://images.unsplash.com/photo-1544568100-847a948585b9?w=700&q=80" alt="Happy pets" />
+            </div>
+            <div class="about-img-accent">🐾</div>
+          </div>
+
+          <!-- Content -->
+          <div class="about-content">
+            <span class="section-label">Our Story</span>
+            <h2 class="section-title">More Than a Store,<br><em>A Community</em></h2>
+            <p>Ahsan Sahanwar was born in 2012 from one simple belief: every pet deserves exceptional care. What started as a small corner shop in Lahore has grown into Pakistan's most trusted pet wellness destination, serving over 2,400 families nationwide.</p>
+            <p>We partner directly with certified breeders, nutritionists, and veterinary experts to ensure every product on our shelves meets the highest standards of safety, quality, and ethical sourcing.</p>
+            <div class="about-values">
+              <div class="value-card">
+                <div class="value-icon">💚</div>
+                <div class="value-title">Ethical Sourcing</div>
+                <div class="value-desc">All products are cruelty-free and sourced from responsible suppliers.</div>
+              </div>
+              <div class="value-card">
+                <div class="value-icon">🔬</div>
+                <div class="value-title">Vet Certified</div>
+                <div class="value-desc">Every product is vetted and approved by licensed veterinarians.</div>
+              </div>
+              <div class="value-card">
+                <div class="value-icon">🤝</div>
+                <div class="value-title">Community First</div>
+                <div class="value-desc">Supporting local pet shelters and rescue organisations since day one.</div>
+              </div>
+              <div class="value-card">
+                <div class="value-icon">🌍</div>
+                <div class="value-title">Eco Conscious</div>
+                <div class="value-desc">Sustainable packaging and eco-friendly product lines across all categories.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="about-team">
+      <div class="container">
+        <div style="text-align:center; max-width:500px; margin:0 auto 10px;">
+          <span class="section-label">Meet the Family</span>
+          <h2 class="section-title">The People Behind <em>Every Wag</em></h2>
+        </div>
+        <div class="team-grid">
+          <div class="team-card">
+            <div class="team-avatar">👨‍💼</div>
+            <div class="team-name">Ahsan Sahanwar</div>
+            <div class="team-role">Founder & CEO</div>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar">👩‍⚕️</div>
+            <div class="team-name">Dr. Amna Baig</div>
+            <div class="team-role">Head Veterinarian</div>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar">🧑‍🎨</div>
+            <div class="team-name">Bilal Chaudhry</div>
+            <div class="team-role">Lead Groomer</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact info strip -->
+    <div class="contact-strip">
+      <div class="container">
+        <div class="contact-cards">
+          <div class="contact-card">
+            <div class="contact-card-icon">📍</div>
+            <div class="contact-card-label">Find Us</div>
+            <div class="contact-card-value">Shop 14, Mall Road<br>Lahore, Punjab 54000</div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-card-icon">📞</div>
+            <div class="contact-card-label">Call Us</div>
+            <div class="contact-card-value">+92 300 123 4567<br>+92 42 111 738 738</div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-card-icon">✉️</div>
+            <div class="contact-card-label">Email Us</div>
+            <div class="contact-card-value">hello@ahsansahanwar.pk<br>support@ahsansahanwar.pk</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /page-about -->
+
+
+  <!-- ================================================
+       CONTACT PAGE
+  ================================================ -->
+  <div id="page-contact" class="page">
+    <div class="contact-hero">
+      <div class="container">
+        <span class="section-label">Get in Touch</span>
+        <h1 class="section-title">We'd Love to <em>Hear from You</em></h1>
+        <p style="color:var(--bark-lt);font-size:15px;max-width:460px;margin:14px auto 0;">
+          Questions about products, grooming appointments, or just want to say hi? Drop us a message!
+        </p>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="contact-layout">
+
+        <!-- Contact Form -->
+        <div class="form-wrap">
+          <div class="form-title">Send Us a Message</div>
+          <p class="form-sub">Fill in the details below and our team will get back to you within 24 hours.</p>
+
+          <!-- Form fields (no <form> tag; button uses JS event listener) -->
+          <div class="form-row">
+            <div class="field">
+              <label for="fname">First Name</label>
+              <input type="text" id="fname" placeholder="Ahmed" />
+              <span class="error-msg" id="err-fname">Please enter your first name.</span>
+            </div>
+            <div class="field">
+              <label for="lname">Last Name</label>
+              <input type="text" id="lname" placeholder="Khan" />
+              <span class="error-msg" id="err-lname">Please enter your last name.</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="ahmed@example.com" />
+            <span class="error-msg" id="err-email">Please enter a valid email address.</span>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone Number (Optional)</label>
+            <input type="tel" id="phone" placeholder="+92 300 000 0000" />
+          </div>
+
+          <div class="field">
+            <label for="subject">Subject</label>
+            <select id="subject">
+              <option value="">— Select a topic —</option>
+              <option>Product Enquiry</option>
+              <option>Grooming Appointment</option>
+              <option>Pet Boarding</option>
+              <option>Order & Delivery</option>
+              <option>Partnership</option>
+              <option>Other</option>
+            </select>
+            <span class="error-msg" id="err-subject">Please select a subject.</span>
+          </div>
+
+          <div class="field">
+            <label for="message">Your Message</label>
+            <textarea id="message" placeholder="Tell us how we can help your furry friend..."></textarea>
+            <span class="error-msg" id="err-message">Please write your message (min. 10 characters).</span>
+          </div>
+
+          <!-- Button with JS event listener (no onSubmit) -->
+          <button class="btn btn-primary form-submit" id="sendBtn">
+            Send Message ✦
+          </button>
+        </div><!-- /form-wrap -->
+
+        <!-- Sidebar -->
+        <div class="contact-sidebar">
+          <div class="info-block">
+            <div class="info-icon">📍</div>
+            <div>
+              <div class="info-label">Our Address</div>
+              <div class="info-value">Shop 14, Mall Road<br>Lahore, Punjab 54000<br>Pakistan</div>
+            </div>
+          </div>
+          <div class="info-block">
+            <div class="info-icon">📞</div>
+            <div>
+              <div class="info-label">Phone & WhatsApp</div>
+              <div class="info-value">+92 300 123 4567<br>+92 42 111 738 738</div>
+            </div>
+          </div>
+          <div class="info-block">
+            <div class="info-icon">🕐</div>
+            <div>
+              <div class="info-label">Store Hours</div>
+              <table class="hours-table">
+                <tr><td>Monday – Friday</td><td class="open">9:00 AM – 8:00 PM</td></tr>
+                <tr><td>Saturday</td><td class="open">10:00 AM – 7:00 PM</td></tr>
+                <tr><td>Sunday</td><td style="color:#D4583A">Closed</td></tr>
+              </table>
+            </div>
+          </div>
+          <div class="map-block">
+            <div class="map-pin">📍</div>
+            <div><strong>Shop 14, Mall Road, Lahore</strong></div>
+            <div style="font-size:12px;color:var(--bark-lt)">Open in Google Maps for directions</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div><!-- /page-contact -->
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast">✅ Message sent! We'll reply within 24 hours.</div>
+
+
+  <!-- ================================================
+       FOOTER  (appears on all pages)
+  ================================================ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand -->
+        <div class="footer-brand">
+          <span class="nav-logo">Ahsan <span>Sahanwar</span></span>
+          <p>Pakistan's most trusted pet store since 2012. Premium products, expert care, and a community that loves your pets as much as you do.</p>
+          <div class="footer-social">
+            <div class="social-btn" title="Facebook">📘</div>
+            <div class="social-btn" title="Instagram">📸</div>
+            <div class="social-btn" title="WhatsApp">💬</div>
+            <div class="social-btn" title="YouTube">▶️</div>
+          </div>
+        </div>
+
+        <!-- Quick links -->
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#" onclick="showPage('home'); return false;">Home</a></li>
+            <li><a href="#" onclick="showPage('products'); return false;">All Products</a></li>
+            <li><a href="#" onclick="showPage('about'); return false;">About Us</a></li>
+            <li><a href="#" onclick="showPage('contact'); return false;">Contact</a></li>
+            <li><a href="#">Grooming Services</a></li>
+            <li><a href="#">Pet Boarding</a></li>
+          </ul>
+        </div>
+
+        <!-- Categories -->
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="#" onclick="showPage('products'); filterProducts('dogs', null); return false;">🐕 Dogs</a></li>
+            <li><a href="#" onclick="showPage('products'); filterProducts('cats', null); return false;">🐱 Cats</a></li>
+            <li><a href="#" onclick="showPage('products'); filterProducts('birds', null); return false;">🦜 Birds</a></li>
+            <li><a href="#" onclick="showPage('products'); filterProducts('fish', null); return false;">🐟 Fish</a></li>
+            <li><a href="#">Pet Food</a></li>
+            <li><a href="#">Accessories</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="footer-col">
+          <h4>Newsletter</h4>
+          <p style="font-size:13px;color:rgba(253,250,245,0.55);line-height:1.7;margin-bottom:14px;">
+            Get exclusive deals, pet care tips, and new arrival alerts straight to your inbox.
+          </p>
+          <div class="newsletter-form">
+            <input type="email" id="nlEmail" placeholder="Your email address" />
+            <button class="btn" id="nlBtn">Subscribe →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer bottom -->
+      <div class="footer-bottom">
+        <p>© 2025 Ahsan Sahanwar Pet Store. All rights reserved. Made with <span>♥</span> for pets.</p>
+        <p style="color:rgba(253,250,245,0.35);font-size:12px;">Privacy Policy · Terms · Sitemap</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ================================================
+       JAVASCRIPT
+  ================================================ -->
+  <script>
+    /* ============================================
+       PRODUCT DATA
+    ============================================ */
+    const PRODUCTS = [
+      // DOGS
+      {
+        id:1, cat:'dogs', name:'Royal Canin Adult Dog Food',
+        price:'Rs. 3,499', badge:'Best Seller', badgeType:'',
+        desc:'Complete nutrition for adult dogs. Supports digestive health and immune system.',
+        img:'https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=500&q=75'
+      },
+      {
+        id:2, cat:'dogs', name:'Fleece Dog Harness',
+        price:'Rs. 1,299', badge:'New', badgeType:'',
+        desc:'Soft fleece-lined harness with reflective strips for safe evening walks.',
+        img:'https://images.unsplash.com/photo-1588943211346-0908a1fb0b01?w=500&q=75'
+      },
+      {
+        id:3, cat:'dogs', name:'Interactive Puzzle Toy',
+        price:'Rs. 899', badge:'Hot', badgeType:'hot',
+        desc:'Level-3 puzzle feeder that keeps your dog mentally stimulated for hours.',
+        img:'https://images.unsplash.com/photo-1568640347023-a616a30bc3bd?w=500&q=75'
+      },
+      {
+        id:4, cat:'dogs', name:'Orthopedic Dog Bed',
+        price:'Rs. 4,200', badge:'', badgeType:'',
+        desc:'Memory foam base with washable cover. Ideal for senior or large-breed dogs.',
+        img:'https://images.unsplash.com/photo-1530281700549-e82e7bf110d6?w=500&q=75'
+      },
+      // CATS
+      {
+        id:5, cat:'cats', name:'Whiskas Ocean Fish Cat Food',
+        price:'Rs. 1,150', badge:'Best Seller', badgeType:'',
+        desc:'Rich in Omega-3 for a shiny coat and healthy heart. Adult cats 1–7 years.',
+        img:'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=500&q=75'
+      },
+      {
+        id:6, cat:'cats', name:'Cat Scratcher Tower',
+        price:'Rs. 2,699', badge:'Hot', badgeType:'hot',
+        desc:'5-tier sisal scratcher with hammock perch and dangling feather toys.',
+        img:'https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=500&q=75'
+      },
+      {
+        id:7, cat:'cats', name:'Self-Grooming Corner Brush',
+        price:'Rs. 650', badge:'New', badgeType:'',
+        desc:'Corner-mount massager with soft bristles for independent grooming.',
+        img:'https://images.unsplash.com/photo-1548802673-380ab8ebc7b7?w=500&q=75'
+      },
+      {
+        id:8, cat:'cats', name:'Automatic Laser Toy',
+        price:'Rs. 1,899', badge:'', badgeType:'',
+        desc:'360° rotating laser with 5 speed modes. USB rechargeable. Timer function.',
+        img:'https://images.unsplash.com/photo-1495360010541-f48722b34f7d?w=500&q=75'
+      },
+      // BIRDS
+      {
+        id:9, cat:'birds', name:'Premium Parakeet Seed Mix',
+        price:'Rs. 580', badge:'Best Seller', badgeType:'',
+        desc:'Fortified 12-seed blend with dried fruits and minerals for vibrant plumage.',
+        img:'https://images.unsplash.com/photo-1551085254-e96b210db58a?w=500&q=75'
+      },
+      {
+        id:10, cat:'birds', name:'Wooden Bird Playground',
+        price:'Rs. 2,100', badge:'', badgeType:'',
+        desc:'Natural wood perches, swings, ladders and bells. Fits most medium birds.',
+        img:'https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=500&q=75'
+      },
+      {
+        id:11, cat:'birds', name:'Stainless Steel Cage XL',
+        price:'Rs. 7,500', badge:'New', badgeType:'',
+        desc:'64cm wide powder-coated cage with pull-out tray and lockable doors.',
+        img:'https://images.unsplash.com/photo-1517849845537-4d257902454a?w=500&q=75'
+      },
+      // FISH
+      {
+        id:12, cat:'fish', name:'Tetra Pro Tropical Crisps',
+        price:'Rs. 750', badge:'Best Seller', badgeType:'',
+        desc:'High-energy crisps with Pro Active Formula for vibrant colours and vitality.',
+        img:'https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?w=500&q=75'
+      },
+      {
+        id:13, cat:'fish', name:'20L Glass Aquarium Kit',
+        price:'Rs. 5,200', badge:'Hot', badgeType:'hot',
+        desc:'Includes LED light, silent filter pump, thermometer and starter gravel.',
+        img:'https://images.unsplash.com/photo-1571752726703-5e7d1f6a986d?w=500&q=75'
+      },
+      {
+        id:14, cat:'fish', name:'Aquatic Plant Bundle (5pcs)',
+        price:'Rs. 1,100', badge:'', badgeType:'',
+        desc:'Real live plants — Java Fern, Anubias, and Hornwort — for natural biotopes.',
+        img:'https://images.unsplash.com/photo-1506102383123-c8ef1e872756?w=500&q=75'
+      },
+    ];
+
+    /* ============================================
+       SPA ROUTING
+    ============================================ */
+    let currentPage = 'home';
+
+    function showPage(pageName) {
+      // Hide all pages
+      document.querySelectorAll('.page').forEach(p => {
+        p.classList.remove('active', 'page-enter');
+      });
+
+      // Show target
+      const target = document.getElementById('page-' + pageName);
+      if (target) {
+        target.classList.add('active', 'page-enter');
+        currentPage = pageName;
+      }
+
+      // Update nav links
+      document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+      const map = { home: 0, products: 1, about: 2, contact: 3 };
+      const links = document.querySelectorAll('.nav-links a');
+      if (links[map[pageName]]) links[map[pageName]].classList.add('active');
+
+      // Scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Init products grid if needed
+      if (pageName === 'products') renderProducts('all');
+    }
+
+    /* ============================================
+       PRODUCTS LOGIC
+    ============================================ */
+    let cartCount = 0;
+    let activeFilter = 'all';
+
+    function renderProducts(cat) {
+      const grid = document.getElementById('productsGrid');
+      const filtered = cat === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.cat === cat);
+
+      grid.innerHTML = filtered.map((p, i) => `
+        <div class="product-card" style="animation-delay:${i * 0.06}s">
+          <div class="product-img">
+            <img src="${p.img}" alt="${p.name}" loading="lazy" />
+            ${p.badge ? `<span class="product-badge ${p.badgeType}">${p.badge}</span>` : ''}
+          </div>
+          <div class="product-body">
+            <div class="product-cat">${p.cat.charAt(0).toUpperCase() + p.cat.slice(1)}</div>
+            <div class="product-name">${p.name}</div>
+            <p class="product-desc">${p.desc}</p>
+            <div class="product-footer">
+              <div class="product-price">${p.price}</div>
+              <button class="add-btn" id="add-${p.id}" onclick="addToCart(${p.id}, this)" title="Add to cart">+</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterProducts(cat, tabEl) {
+      activeFilter = cat;
+      renderProducts(cat);
+
+      // Update tab UI
+      if (tabEl) {
+        document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+        tabEl.classList.add('active');
+      } else {
+        // Called programmatically
+        document.querySelectorAll('.cat-tab').forEach(t => {
+          t.classList.toggle('active', t.dataset.cat === cat);
+        });
+      }
+    }
+
+    function addToCart(id, btn) {
+      cartCount++;
+      document.getElementById('cartCount').textContent = cartCount;
+      document.getElementById('cartFloat').classList.add('visible');
+
+      // Visual feedback
+      btn.textContent = '✓';
+      btn.classList.add('added');
+      setTimeout(() => {
+        btn.textContent = '+';
+        btn.classList.remove('added');
+      }, 1500);
+    }
+
+    /* ============================================
+       CONTACT FORM VALIDATION
+       (uses button click listener, NOT onSubmit)
+    ============================================ */
+    document.getElementById('sendBtn').addEventListener('click', function () {
+      let valid = true;
+
+      // Helper
+      function validate(id, errId, condition) {
+        const el = document.getElementById(id);
+        const err = document.getElementById(errId);
+        if (condition) {
+          el.classList.remove('error'); err.classList.remove('show');
+        } else {
+          el.classList.add('error'); err.classList.add('show');
+          valid = false;
+        }
+      }
+
+      validate('fname',   'err-fname',   document.getElementById('fname').value.trim().length >= 2);
+      validate('lname',   'err-lname',   document.getElementById('lname').value.trim().length >= 2);
+
+      const emailVal = document.getElementById('email').value.trim();
+      validate('email',   'err-email',   /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal));
+
+      validate('subject', 'err-subject', document.getElementById('subject').value !== '');
+      validate('message', 'err-message', document.getElementById('message').value.trim().length >= 10);
+
+      if (valid) {
+        // Clear form
+        ['fname','lname','email','phone','message'].forEach(id => {
+          document.getElementById(id).value = '';
+        });
+        document.getElementById('subject').value = '';
+
+        // Show toast
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 4000);
+      }
+    });
+
+    /* ============================================
+       NEWSLETTER BUTTON
+    ============================================ */
+    document.getElementById('nlBtn').addEventListener('click', function () {
+      const input = document.getElementById('nlEmail');
+      const val = input.value.trim();
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+        input.value = '';
+        this.textContent = '✓ Subscribed!';
+        this.style.background = 'var(--sage)';
+        setTimeout(() => {
+          this.textContent = 'Subscribe →';
+          this.style.background = '';
+        }, 3000);
+      } else {
+        input.style.borderColor = '#D4583A';
+        setTimeout(() => { input.style.borderColor = ''; }, 2000);
+      }
+    });
+
+    /* ============================================
+       NAVBAR SCROLL EFFECT
+    ============================================ */
+    window.addEventListener('scroll', function () {
+      const nav = document.getElementById('navbar');
+      nav.classList.toggle('scrolled', window.scrollY > 30);
+    });
+
+    /* ============================================
+       HAMBURGER MENU
+    ============================================ */
+    document.getElementById('hamburger').addEventListener('click', function () {
+      this.classList.toggle('open');
+      document.getElementById('mobileMenu').classList.toggle('open');
+    });
+
+    function closeMobileMenu() {
+      document.getElementById('hamburger').classList.remove('open');
+      document.getElementById('mobileMenu').classList.remove('open');
+    }
+
+    /* ============================================
+       INITIAL RENDER
+    ============================================ */
+    renderProducts('all');
+
+  </script>
+</body>
+</html>
